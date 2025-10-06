@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nivaan's 2nd Birthday Invitation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #fceabb 0%, #f8b500 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .balloon {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.85;
+      z-index: 0;
+    }
+    .balloon1 { width: 80px; height: 110px; background: #ffd6e0; left: 10%; top: 50px; }
+    .balloon2 { width: 70px; height: 90px; background: #b5ead7; left: 80%; top: 100px; }
+    .balloon3 { width: 60px; height: 80px; background: #c7ceea; left: 60%; top: 30px; }
+    .balloon4 { width: 90px; height: 120px; background: #ffdac1; left: 40%; top: 80px; }
+    .confetti {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .confetti1 { width: 10px; height: 10px; background: #ff6f61; left: 15%; top: 200px; }
+    .confetti2 { width: 10px; height: 10px; background: #3ec9a7; left: 85%; top: 300px; }
+    .confetti3 { width: 8px; height: 8px; background: #f7cac9; left: 50%; top: 400px; }
+    .confetti4 { width: 12px; height: 12px; background: #92a8d1; left: 70%; top: 150px; }
+    .confetti5 { width: 8px; height: 8px; background: #f7786b; left: 25%; top: 330px; }
+    .center-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      width: 100vw;
+      position: relative;
+      z-index: 1;
+    }
+    .container {
+      background: rgba(255,255,255,0.95);
+      border-radius: 30px;
+      box-shadow: 0 6px 40px rgba(0,0,0,0.09);
+      display: inline-block;
+      padding: 50px 35px 40px 35px;
+      position: relative;
+      z-index: 2;
+      max-width: 90vw;
+      min-width: 320px;
+      text-align: center;
+    }
+    h1 {
+      color: #ff6f61;
+      font-size: 2.7em;
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+      text-shadow: 1px 2px 0 #ffe6e6;
+    }
+    h2 {
+      font-size: 1.5em;
+      color: #3ec9a7;
+      margin-bottom: 10px;
+      text-shadow: 1px 1px 0 #f7cac9;
+    }
+    .details {
+      font-size: 1.13em;
+      margin: 18px 0 24px 0;
+      color: #22223b;
+      background: #fff7e6;
+      border-radius: 16px;
+      padding: 18px 0;
+      box-shadow: 0 2px 10px rgba(248,181,0,0.07);
+    }
+    .countdown {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 2em;
+      font-weight: bold;
+      margin: 30px 0;
+      color: #ff6f61;
+      letter-spacing: 2px;
+      background: #fff7e6;
+      border-radius: 12px;
+      display: inline-block;
+      padding: 8px 15px;
+      box-shadow: 0 2px 10px rgba(248,181,0,0.09);
+    }
+    .footer {
+      margin-top: 35px;
+      color: #636363;
+      font-size: 1em;
+      background: #b5ead7;
+      border-radius: 8px;
+      padding: 10px 0;
+      box-shadow: 0 2px 8px rgba(62,201,167,0.07);
+      font-weight: bold;
+    }
+    .kids-emoji {
+      font-size: 2em;
+      display: block;
+      margin: 12px 0;
+    }
+    @media (max-width: 600px) {
+      .container {
+        padding: 25px 8px 18px 8px;
+        min-width: unset;
+      }
+      h1 { font-size: 2em;}
+      .countdown { font-size: 1.2em;}
+      .details { font-size: 1em; padding: 10px 0;}
+    }
+  </style>
+</head>
+<body>
+  <div class="balloon balloon1"></div>
+  <div class="balloon balloon2"></div>
+  <div class="balloon balloon3"></div>
+  <div class="balloon balloon4"></div>
+  <div class="confetti confetti1"></div>
+  <div class="confetti confetti2"></div>
+  <div class="confetti confetti3"></div>
+  <div class="confetti confetti4"></div>
+  <div class="confetti confetti5"></div>
+  <div class="center-wrapper">
+    <div class="container">
+      <span class="kids-emoji">🎈🎉🧸</span>
+      <h1>You're Invited!</h1>
+      <h2>Nivaan's 2nd Birthday Party</h2>
+      <div class="details">
+        <p><strong>Date:</strong> October 23, 2025</p>
+        <p><strong>Time:</strong> 7:00 PM</p>
+        <p><strong>Location:</strong> Sopanam</p>
+      </div>
+      <div>
+        <p style="font-size:1.2em;color:#f7786b;"><strong>Countdown to the party:</strong></p>
+        <div class="countdown" id="countdown">
+          Loading...
+        </div>
+      </div>
+      <div class="footer">
+        <span class="kids-emoji">🥳🎂🦄</span>
+        <em>We can't wait to celebrate with you!</em>
+      </div>
+    </div>
+  </div>
+  <script>
+    function updateCountdown() {
+      const eventDate = new Date('2025-10-23T19:00:00');
+      const now = new Date();
+      const totalSeconds = Math.floor((eventDate - now) / 1000);
+
+      if (totalSeconds <= 0) {
+        document.getElementById('countdown').innerText = "It's Party Time!";
+        return;
+      }
+
+      const days = Math.floor(totalSeconds / (3600 * 24));
+      const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById('countdown').innerText =
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
