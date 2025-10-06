@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Nivaan's 2nd Birthday Invitation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #f9e7fe 0%, #ffe9e3 100%);
+      font-family: 'Baloo 2', 'Comic Sans MS', cursive, sans-serif;
+      padding: 30px;
+      text-align: center;
+    }
+    .card {
+      background: #fffbe7;
+      border-radius: 30px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.10);
+      padding: 50px 30px;
+      display: inline-block;
+      max-width: 420px;
+      margin-top: 40px;
+      border: 4px dashed #ff95c9;
+      position: relative;
+      z-index: 2;
+    }
+    h1 {
+      color: #ff8b25;
+      margin-bottom: 16px;
+      font-size: 2.3em;
+      font-family: 'Baloo 2', cursive;
+      letter-spacing: 2px;
+    }
+    .cake {
+      font-size: 4em;
+      margin-bottom: 10px;
+    }
+    .kids-img {
+      width: 110px;
+      margin-bottom: 18px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px #ffe2ea;
+    }
+    .details {
+      color: #333;
+      margin: 24px 0;
+      font-size: 1.15em;
+    }
+    .venue {
+      font-weight: bold;
+      color: #3db7ff;
+    }
+    .countdown-title {
+      font-size: 1.1em;
+      color: #e05a5a;
+      margin-top: 24px;
+      margin-bottom: 6px;
+      font-family: 'Baloo 2', cursive;
+    }
+    #countdown {
+      font-size: 1.5em;
+      color: #ff8b25;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+    .footer {
+      margin-top: 28px;
+      color: #8e69e9;
+      font-size: 1em;
+      font-family: 'Baloo 2', cursive;
+    }
+    /* Decorative confetti */
+    .confetti {
+      position: absolute;
+      top: -15px; left: -15px; right: -15px; bottom: -15px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .confetti span {
+      position: absolute;
+      font-size: 2em;
+      opacity: 0.7;
+    }
+    /* Responsive */
+    @media (max-width: 500px) {
+      .card { max-width: 95vw; padding: 14vw 4vw; }
+      .kids-img { width: 70px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="confetti">
+      <span style="top:25px;left:40px;">🎉</span>
+      <span style="top:45px;right:30px;">🎈</span>
+      <span style="bottom:25px;left:60px;">🍭</span>
+      <span style="bottom:35px;right:50px;">🧸</span>
+      <span style="top:10px;right:80px;">🪁</span>
+    </div>
+    <img src="https://cdn.pixabay.com/photo/2017/01/06/19/15/children-1959346_1280.png" alt="Kids Theme" class="kids-img">
+    <div class="cake">🎂</div>
+    <h1>Nivaan’s 2nd Birthday Party!</h1>
+    <div class="details">
+      You’re invited to a fun-filled celebration!<br>
+      <strong>Date:</strong> 23rd October 2025<br>
+      <strong>Time:</strong> 7:00 PM<br>
+      <strong>Venue:</strong> <span class="venue">Sopanam</span>
+    </div>
+    <div class="countdown-title">Party starts in:</div>
+    <div id="countdown">Loading...</div>
+    <div class="footer">
+      We can’t wait to celebrate with you!<br>
+      (Let us know if you can make it 😊)
+    </div>
+  </div>
+
+  <script>
+    // Countdown timer
+    function updateCountdown() {
+      // Party date: 23rd October 2025, 7:00 pm
+      const partyDate = new Date("2025-10-23T19:00:00");
+      const now = new Date();
+      const diff = partyDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").innerText = "The party has started!";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("countdown").innerText =
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
